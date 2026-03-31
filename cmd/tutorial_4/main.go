@@ -1,0 +1,26 @@
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main(){
+
+	var n int = 100000
+	var testslice = []int{}
+	var testslice2 = make([]int,0,n)
+
+	fmt.Printf("Total time without preallocation: %v\n", timeLoop(testslice, n))
+	fmt.Printf("Total time with preallocation: %v", timeLoop(testslice2,n))
+
+}
+
+func timeLoop(slice []int, n int) time.Duration{
+	var t0 = time.Now()
+	for len(slice)< n {
+		slice = append(slice,1)
+	}
+
+	return time.Since(t0)
+}
